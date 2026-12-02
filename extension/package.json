@@ -1,0 +1,37 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "docsearch",
+  "title": "Document Search",
+  "description": "Search the NAS document corpus and open the file",
+  "icon": "icon.png",
+  "author": "docsearch",
+  "categories": ["Productivity", "Documentation"],
+  "license": "MIT",
+  "commands": [
+    {
+      "name": "search-documents",
+      "title": "Search Documents",
+      "subtitle": "NAS",
+      "description": "Semantic + keyword search over NAS documents, PDFs and scanned pages",
+      "mode": "view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "server",
+      "title": "Search Server",
+      "description": "docsearch service base URL",
+      "type": "textfield",
+      "required": true,
+      "default": "http://localhost:8081"
+    },
+    {
+      "name": "mount",
+      "title": "SMB Mount Point",
+      "description": "Local path of the NAS share, if mounted. Leave blank to download files on open.",
+      "type": "textfield",
+      "required": false,
+      "default": ""
+    }
+  ]
+}

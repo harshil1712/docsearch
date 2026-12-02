@@ -1,0 +1,18 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Build artifacts and derived data (large, reproducible, and contain corpus text)
+out/
+index/
+models/
+*.log
+
+# macOS
+.DS_Store
+
+# Site-specific configuration and corpus-derived labels — never commit
+.env
+eval/cases.local.json
+stage/

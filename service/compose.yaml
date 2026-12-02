@@ -1,0 +1,46 @@
+services:
+  docsearch:
+    build: .
+    container_name: docsearch
+    restart: unless-stopped
+    # Bind to loopback by default. Put it behind a reverse proxy / Tailscale, or
+    # set DOCSEARCH_BIND=0.0.0.0 deliberately -- there is no TLS or auth unless
+    # you set DOCSEARCH_TOKEN.
+    ports: ["${DOCSEARCH_BIND:-127.0.0.1}:8081:8081"]
+    volumes:
+      - ${DOCSEARCH_DATA:-/volume2/docker/docsearch}/index:/index:ro
+      - ${DOCSEARCH_DATA:-/volume2/docker/docsearch}/models:/models
+      - ${DOCSEARCH_CORPUS:-/volume1/@home/user}:/corpus:ro
+    environment:
+      - DOCSEARCH_INDEX=/index
+      - DOCSEARCH_CORPUS=/corpus
+      - HF_HOME=/models
+      - HF_HUB_DISABLE_IMPLICIT_TOKEN=1
+      - OMP_NUM_THREADS=4
+      - DOCSEARCH_TOKEN=${DOCSEARCH_TOKEN:-}
+      - DOCSEARCH_ALLOWED_HOSTS=${DOCSEARCH_ALLOWED_HOSTS:-}
+      - W_TEXT=${W_TEXT:-1.0}
+      - W_IMG=${W_IMG:-1.0}
+      - W_BM25=${W_BM25:-0.8}
+      - RERANK_N=${RERANK_N:-0}
+      - RERANK_MIN=${RERANK_MIN:--2.0}
+      - MIN_SIM=${MIN_SIM:-0.70}
+      - FUSION=${FUSION:-hybrid}
+      - RRF_K=${RRF_K:-60}
+      - FUSION_ALPHA=${FUSION_ALPHA:-0.5}
+    # Hardening: no capabilities at all (this is what removes CAP_DAC_OVERRIDE,
+    # i.e. the ability to read 0600 files in the mounted home dir), no new
+    # privileges, no writable rootfs, and a bounded process count.
+    read_only: true
+    tmpfs:
+      - /tmp:noexec,nosuid,size=64m
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 128
+    mem_limit: 3g
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8081/health', timeout=4).status==200 else 1)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 90s
+      retries: 3

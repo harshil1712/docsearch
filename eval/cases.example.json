@@ -1,0 +1,20 @@
+[
+ {
+  "category": "en-semantic",
+  "query": "how much did I pay for health insurance",
+  "expected": ["payslip", "payroll"],
+  "evidence": "(insurance|contribution|Brutto)"
+ },
+ {
+  "category": "exact-id",
+  "query": "1234567890",
+  "expected": ["courier-receipt"],
+  "evidence": "1234567890"
+ },
+ {
+  "category": "cross-modal",
+  "query": "residence permit",
+  "expected": ["RESIDENCE PERMIT", "permit-scan"],
+  "evidence": "(RESIDENCE|PERMIT|Aufenthalt)"
+ }
+]
