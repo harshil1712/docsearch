@@ -3,6 +3,10 @@
 Local document search over a personal document corpus — semantic + keyword, no
 cloud, no GPU at query time, no OCR on the retrieval path.
 
+> **Write-up:** the design decisions, the measurements behind every number below,
+> and the four things that went wrong are in
+> [Local document search on a NAS](https://harshil.dev/writings/local-document-search-on-a-nas).
+
 ```
 Tinycast → "Search Documents"        native client, Enter opens the file
 http://<nas-host>:8081               browser fallback + JSON API
